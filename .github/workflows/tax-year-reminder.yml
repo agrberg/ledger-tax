@@ -1,0 +1,38 @@
+name: Tax year reminder
+
+# The IRS and the Social Security Administration publish the next year's figures from October. While that year's file is
+# missing, each Monday from October to December this opens one issue that names the command to run.
+on:
+  schedule:
+    - cron: '0 14 * 10-12 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Open an issue if next year's file is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          year=$(($(date -u +%Y) + 1))
+          if [ -e "src/tax/years/${year}.ts" ]; then
+            echo "src/tax/years/${year}.ts exists. Nothing to do."
+            exit 0
+          fi
+          title="Add the ${year} tax year"
+          open=$(gh issue list --repo "$REPO" --state open --search "\"${title}\" in:title" --json title --jq "[.[] | select(.title == \"${title}\")] | length")
+          if [ "$open" != "0" ]; then
+            echo "An issue titled \"${title}\" is already open."
+            exit 0
+          fi
+          body="src/tax/years/${year}.ts does not exist yet. The IRS usually publishes the Revenue Procedure in October or early November, and the Social Security wage base in mid-October.
+
+          Run \`npm run fetch-year -- ${year} --rev-proc <number> --ssa-doc <number> --notice <number> --bulletin <issue>\`, then open a pull request. The steps and where to find each number are in the [README](https://github.com/${REPO}#add-a-tax-year) and [docs/sources.md](https://github.com/${REPO}/blob/main/docs/sources.md)."
+          gh issue create --repo "$REPO" --title "$title" --body "$body"
