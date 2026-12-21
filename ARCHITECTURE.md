@@ -33,6 +33,10 @@ src/fetch/      builds a new year from IRS and SSA documents; imports the two ab
 
 Municipal interest stays out of `IncomeSource`, so it never reaches federal income or the NIIT base. `stateIncome` in `states/compute.ts` adds the municipal interest that a state taxes to that state's interest.
 
+### Typed local rate
+
+`TaxInput.localRate` is a fraction that `normalizeInput` clamps to 0 through `MAX_LOCAL_RATE` (0.2). `computeTypedLocal` applies it to taxable interest only. Wages, dividends, and gains are outside its base. With no state chosen, Treasury and in-state municipal interest are exempt, and out-of-state municipal interest is taxed.
+
 ## Year tables (`src/tax/years/`)
 
 One file per year exports a `TaxYearTables` (`types.ts`). `index.ts` registers them in `TAX_YEARS`, derives `AVAILABLE_YEARS` from its keys, and sets `DEFAULT_TAX_YEAR`. `taxTablesFor` falls back to the default for an unknown year. [docs/sources.md](docs/sources.md) names the document behind each field.
