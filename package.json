@@ -17,6 +17,7 @@
   "scripts": {
     "all": "npm run check",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "fetch-year": "tsx src/fetch/fetchYear.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "oxlint --deny-warnings",
@@ -28,6 +29,7 @@
     "@types/node": "^26.6.12",
     "oxlint": "^1.71.0",
     "prettier": "^3.9.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

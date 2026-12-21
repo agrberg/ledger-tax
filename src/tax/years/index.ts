@@ -7,6 +7,7 @@ import { TAX_YEAR_2023 } from './2023';
 import { TAX_YEAR_2024 } from './2024';
 import { TAX_YEAR_2025 } from './2025';
 import { TAX_YEAR_2026 } from './2026';
+import { TAX_YEAR_2027 } from './2027';
 
 /**
  * Every supported tax year, keyed by year. Add a new year by dropping in its file and
@@ -29,6 +30,7 @@ export const TAX_YEARS: Record<number, TaxYearTables> = {
   2024: TAX_YEAR_2024,
   2025: TAX_YEAR_2025,
   2026: TAX_YEAR_2026,
+  2027: TAX_YEAR_2027,
 };
 
 /**

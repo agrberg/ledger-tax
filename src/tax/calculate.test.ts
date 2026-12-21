@@ -675,6 +675,7 @@ describe('every supported year is wired correctly and taxes a fixed $1M consiste
     { year: 2024, stdSingle: 14600, tenPctTopSingle: 11600, wageBase: 168600, totalTax: 316788.95 },
     { year: 2025, stdSingle: 15750, tenPctTopSingle: 11925, wageBase: 176100, totalTax: 315660.95 },
     { year: 2026, stdSingle: 16100, tenPctTopSingle: 12400, wageBase: 184500, totalTax: 314989.25 },
+    { year: 2027, stdSingle: 16600, tenPctTopSingle: 12800, wageBase: 192300, totalTax: 313859.6 },
   ] as const;
 
   it('covers every selectable year', () => {

@@ -12,6 +12,7 @@ const RATE = /(\d+)% of/g;
 // https://agrberg.github.io/rubexper/#%2F%5C%24%28%5B%5Cd%2C%5D%2B%28%3F%3A%5C.%5Cd%2B%29%3F%29%20plus%20%28%5Cd%2B%29%25%20of%2F
 const TAX_PLUS = /\$([\d,]+(?:\.\d+)?) plus (\d+)% of/g;
 const DOLLARS = /\$([\d,]+)/g;
+const CAPITAL_GAINS_HEADING = 'Maximum Capital Gains Rate (§ 1(h), § 1(j)(5))';
 // The section number moves between years (.14 in 2026, .15 in 2027), so the heading is found without it.
 const STANDARD_DEDUCTION_HEADING = /\.\d+ Standard Deduction\./;
 
@@ -115,8 +116,25 @@ export function parseRevProc(text: string): RevProcFigures {
   return {
     ordinaryBrackets: brackets,
     standardDeduction: standardDeduction(between(text, STANDARD_DEDUCTION_HEADING, '(2) Dependent.')),
-    capitalGainsBreakpoints: capitalGainsBreakpoints(
-      between(text, 'Maximum Capital Gains Rate (§ 1(h), § 1(j)(5))', '.04 Adoption Credit'),
-    ),
+    capitalGainsBreakpoints: capitalGainsBreakpoints(between(text, CAPITAL_GAINS_HEADING, '.04 Adoption Credit')),
+  };
+}
+
+/** The document's own text for each part the figures come from, flattened to one line, for the evidence file. */
+export function revProcExcerpts(text: string): {
+  tables: Record<FilingStatus, string>;
+  standardDeduction: string;
+  capitalGains: string;
+} {
+  const tables = Object.fromEntries(
+    TABLE_ORDER.map((status, index) => [
+      status,
+      flat(between(text, `TABLE ${index + 1} - Section`, `TABLE ${index + 2} - Section`)),
+    ]),
+  ) as Record<FilingStatus, string>;
+  return {
+    tables,
+    standardDeduction: flat(between(text, STANDARD_DEDUCTION_HEADING, '(2) Dependent.')),
+    capitalGains: flat(between(text, CAPITAL_GAINS_HEADING, '.04 Adoption Credit')),
   };
 }
