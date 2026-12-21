@@ -23,7 +23,7 @@ One notice a year sets four limits: the 402(g)(1) elective deferral limit, the 4
 
 | Year | Document                                                       | Where it is printed                                                      |
 | ---- | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 2026 | Notice 2025-67                                                 | [Internal Revenue Bulletin 2025-49](https://www.irs.gov/irb/2025-49_IRB) |
+| 2026 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) | [Internal Revenue Bulletin 2025-49](https://www.irs.gov/irb/2025-49_IRB) |
 | 2027 | [Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | [Internal Revenue Bulletin 2026-48](https://www.irs.gov/irb/2026-48_irb) |
 
 ## States
