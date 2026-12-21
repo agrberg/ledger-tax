@@ -15,6 +15,8 @@ Every figure in this package comes from a primary government document. A summary
 | 2026 | [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) | [Internal Revenue Bulletin 2025-45](https://www.irs.gov/irb/2025-45_IRB) |
 | 2027 | [Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) | [Internal Revenue Bulletin 2026-48](https://www.irs.gov/irb/2026-48_irb) |
 
+Married filing separately: the ordinary brackets mirror single except the top bracket, which starts at half of the joint threshold. The capital-gains breakpoints are the IRS's published figures, only approximately half of joint, because IRS rounding can put a breakpoint a few dollars off.
+
 ## Retirement plan limits
 
 One notice a year sets four limits: the 402(g)(1) elective deferral limit, the 401(a)(17) compensation limit, the 414(q)(1)(B) highly compensated employee threshold, and the 414(v)(2)(B)(i) catch-up limit. The IRS lists each year's notice on its [cost-of-living page](https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions). It publishes in the first half of November.

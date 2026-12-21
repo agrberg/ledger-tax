@@ -26,6 +26,7 @@ npm test            # vitest run
 - Prettier sets the style: single quotes, 120 columns. The Node version lives in `.tool-versions` and nowhere else.
 - One input sanitizer, `normalizeInput` in `src/tax/input.ts`. Every boundary that accepts input goes through it.
 - Year and state tables sort newest first, and a lookup takes the first entry at or before the requested year.
+- Year files carry no comments. Provenance goes in the `source` string: the Revenue Procedure, plus any legislation that overrides it.
 - Every year or state table has a `source` string naming the document it came from. A figure with no primary source says so there.
 - Tests sit beside the source and go through public entry points: `calculateTax` for engine and state tests. Do not add an export only for a test.
 - A change that adds or moves a module updates `ARCHITECTURE.md` in the same pull request. A change to the export map updates `src/exports.test.ts`.

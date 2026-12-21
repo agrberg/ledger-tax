@@ -35,7 +35,9 @@ Municipal interest stays out of `IncomeSource`, so it never reaches federal inco
 
 ## Year tables (`src/tax/years/`)
 
-One file per year exports a `TaxYearTables` (`types.ts`). `index.ts` registers them in `TAX_YEARS`, derives `AVAILABLE_YEARS` from its keys, and sets `DEFAULT_TAX_YEAR`. `taxTablesFor` falls back to the default for an unknown year. `src/tax/years/README.md` maps each field to its source document.
+One file per year exports a `TaxYearTables` (`types.ts`). `index.ts` registers them in `TAX_YEARS`, derives `AVAILABLE_YEARS` from its keys, and sets `DEFAULT_TAX_YEAR`. `taxTablesFor` falls back to the default for an unknown year. [docs/sources.md](docs/sources.md) names the document behind each field.
+
+To register a year by hand, add its import and a `TAX_YEARS` entry in `index.ts`, then add a row to the `perYear` array in `calculate.test.ts`: the standard deduction, the top of the 10% bracket, the Social Security wage base, and the total tax on $1M, captured by running `calculateTax` on that block's fixed scenario.
 
 Retirement limits (`src/retirement/years/`) follow the same shape: one `YearLimits` per year, newest first, and `limitsFor(year)` throws for an unknown year.
 

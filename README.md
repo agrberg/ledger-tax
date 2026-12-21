@@ -37,7 +37,7 @@ The Node version is pinned in `.tool-versions`. CI runs `npm run check` on every
 
 Each October and November the IRS and SSA publish the next year's figures. Run the manual **Tax year** workflow in GitHub Actions with the Revenue Procedure number, the Federal Register document number of the SSA notice, the retirement limits notice number, and the Internal Revenue Bulletin issue. It runs `npm run fetch-year` and opens a pull request whose body is `evidence/<year>.md`, each figure beside the document text it was read from.
 
-To run it locally, install `pdftotext` (from poppler) and run `npm run fetch-year -- <year> --rev-proc … --ssa-doc … --notice … --bulletin …`. `fetch-year` prints the steps it leaves to a human: read the evidence against the documents, add a row to `perYear` in `src/tax/calculate.test.ts`, confirm that no new law moved a statutory figure, and decide whether the year becomes `DEFAULT_TAX_YEAR`. State tables are added by hand.
+To run it locally, install `pdftotext` (from poppler) and run `npm run fetch-year -- <year> --rev-proc … --ssa-doc … --notice … --bulletin …`. `fetch-year` prints the steps it leaves to a human: read the evidence against the documents, add the `perYear` test row (see [ARCHITECTURE.md](ARCHITECTURE.md)), and decide whether the year becomes `DEFAULT_TAX_YEAR`. The checks a human owns each year are listed in [docs/sources.md](docs/sources.md). State tables are added by hand.
 
 ## Release
 
