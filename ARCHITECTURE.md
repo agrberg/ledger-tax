@@ -66,4 +66,4 @@ A state is a `StateRules` object (`types.ts`) with:
 
 `fetchYear.ts` downloads the Revenue Procedure (PDF, read with `pdftotext`), the SSA notice (Federal Register plain text), and the retirement notice. The parsers (`revProc.ts`, `ssaNotice.ts`, `retirementNotice.ts`) pull out the figures. `buildYear.ts` and `retirementYear.ts` build the tables and reject a figure that moves more than 0% to 8% from the prior year or breaks a relationship the Code fixes between filing statuses. `applyYear.ts` runs every check before the first write, then writes the year file, the registry entry, and `evidence/<year>.md`. Fixtures in `src/fetch/fixtures/` are real document text the parsers are tested against.
 
-`.github/workflows/tax-year.yml` runs this and opens the pull request as a GitHub App, because a pull request opened with the default token does not start CI.
+`.github/workflows/tax-year-reminder.yml` runs each Monday from October to December and opens one issue while next year's file is missing. The command itself runs on a person's machine, because it needs the document numbers, which are not discovered.
