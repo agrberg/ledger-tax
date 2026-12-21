@@ -1,14 +1,19 @@
 {
   "name": "ledger-tax",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Federal and state tax tables, the tax engine, and the tools that keep them current.",
   "type": "module",
   "engines": {
     "node": "^26.0.0"
   },
   "exports": {
-    "./tax/*": "./src/tax/*.ts"
+    "./tax/years": "./src/tax/years/index.ts",
+    "./tax/states": "./src/tax/states/index.ts",
+    "./tax/states/*": "./src/tax/states/*.ts",
+    "./tax/*": "./src/tax/*.ts",
+    "./retirement/years": "./src/retirement/years/index.ts",
+    "./retirement/*": "./src/retirement/*.ts"
   },
   "files": [
     "src",
