@@ -1,0 +1,62 @@
+name: Tax year
+
+# Runs the same command as a local `npm run fetch-year`. The IRS and Federal Register document numbers are inputs
+# because the command does not discover them.
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Tax year to add, for example 2028
+        required: true
+      rev-proc:
+        description: Revenue Procedure number, for example 2027-40
+        required: true
+      ssa-doc:
+        description: Federal Register document number of the SSA wage base notice, for example 2027-21796
+        required: true
+      notice:
+        description: Retirement limits notice number, for example 2027-66
+        required: true
+      bulletin:
+        description: Internal Revenue Bulletin issue that prints the notice, for example 2027-48
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      # A pull request opened with the default token does not start CI, so the pull request is opened as an app.
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ secrets.TAX_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.TAX_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app.outputs.token }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: sudo apt-get install --no-install-recommends --yes poppler-utils
+      - run: npm ci
+      - run: >-
+          npm run fetch-year --
+          "$YEAR" --rev-proc "$REV_PROC" --ssa-doc "$SSA_DOC" --notice "$NOTICE" --bulletin "$BULLETIN"
+        env:
+          YEAR: ${{ inputs.year }}
+          REV_PROC: ${{ inputs.rev-proc }}
+          SSA_DOC: ${{ inputs.ssa-doc }}
+          NOTICE: ${{ inputs.notice }}
+          BULLETIN: ${{ inputs.bulletin }}
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ steps.app.outputs.token }}
+          branch: tax-year-${{ inputs.year }}
+          delete-branch: true
+          title: Add ${{ inputs.year }} tax figures
+          commit-message: Add ${{ inputs.year }} tax figures
+          body-path: evidence/${{ inputs.year }}.md
