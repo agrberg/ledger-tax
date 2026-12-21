@@ -4,7 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TAX_YEARS } from '../tax/years';
+import { limitsFor } from '../retirement/years';
 import { applyYear } from './applyYear';
+import { applyRetirementYear } from './retirementYear';
 
 const USER_AGENT = 'ledger-tax-fetch';
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url));
@@ -14,6 +16,9 @@ async function download(url: string): Promise<Response> {
   if (!response.ok) throw new Error(`${url} answered ${response.status}.`);
   return response;
 }
+
+/** "2026-66" is the file n-26-66.pdf in the same folder. */
+const noticeUrl = (notice: string) => revProcUrl(notice).replace('/rp-', '/n-');
 
 /** "2026-35" is the file rp-26-35.pdf in the IRS drop folder. */
 const revProcUrl = (revProc: string) => {
@@ -42,13 +47,24 @@ function option(flag: string): string | undefined {
   return index === -1 ? undefined : process.argv[index + 1];
 }
 
+/** The retirement limits come from a second document, so they are fetched only when both flags are given. */
+async function fetchRetirement(year: number): Promise<string[]> {
+  const notice = option('--notice');
+  const bulletin = option('--bulletin');
+  if (!notice && !bulletin) return [];
+  if (!notice || !bulletin) throw new Error('--notice and --bulletin go together.');
+  const url = noticeUrl(notice);
+  const noticeText = pdfText(await (await download(url)).arrayBuffer());
+  return applyRetirementYear(REPOSITORY, { year, notice, noticeUrl: url, noticeText, bulletin }, limitsFor(year - 1));
+}
+
 async function main() {
   const year = Number(process.argv[2]);
   const revProc = option('--rev-proc');
   const ssaDocument = option('--ssa-doc');
   if (!Number.isInteger(year) || !revProc || !ssaDocument) {
     console.error(
-      'Usage: npm run fetch-year -- <year> --rev-proc <number, e.g. 2026-35> --ssa-doc <Federal Register number, e.g. 2026-21796>',
+      'Usage: npm run fetch-year -- <year> --rev-proc <number, e.g. 2026-35> --ssa-doc <Federal Register number, e.g. 2026-21796> [--notice <number, e.g. 2026-66> --bulletin <issue, e.g. 2026-48>]',
     );
     process.exitCode = 2;
     return;
@@ -71,7 +87,8 @@ async function main() {
     },
     prior,
   );
-  console.log(`${written.map((path) => `wrote ${path}`).join('\n')}
+  const retirementWritten = await fetchRetirement(year);
+  console.log(`${[...written, ...retirementWritten].map((path) => `wrote ${path}`).join('\n')}
 
 Still to do by hand: read evidence/${year}.md against both documents, add a perYear row to src/tax/calculate.test.ts,
 confirm that no new law moved the statutory figures, and decide whether ${year} becomes DEFAULT_TAX_YEAR.`);
